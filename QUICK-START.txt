@@ -1,0 +1,67 @@
+==========================================
+TECHNOVANZA TOURISM - QUICK START GUIDE
+==========================================
+
+SIMPLEST WAY TO USE:
+1. Download all files
+2. Open "index.html" in any web browser
+3. Start exploring!
+
+NO INSTALLATION REQUIRED - Just open the HTML file!
+
+==========================================
+
+WHAT'S INCLUDED:
+- 12 Real Destinations with beautiful images
+- 8 Complete Travel Packages  
+- Login/Signup System
+- Booking System
+- Wishlist Feature
+- Admin Dashboard
+- Dark/Light Theme
+- English/Hindi Language
+- Mobile Responsive
+- Search & Filters
+
+==========================================
+
+FIRST TIME SETUP:
+1. Click "Sign Up" button
+2. Enter your details:
+   - Name: (at least 3 characters)
+   - Email: (valid email format)
+   - Password: (at least 6 characters)
+3. Click Sign Up
+4. You're logged in!
+
+==========================================
+
+HOW TO USE FEATURES:
+
+BROWSE DESTINATIONS:
+- Scroll down to see 12 beautiful destinations
+- Click heart icon to add to wishlist
+- Click "Explore Now" to book
+
+BOOK A TRIP:
+- Must be logged in
+- Select date and number of travelers
+- See price breakdown
+- Click "Confirm Booking"
+
+VIEW BOOKINGS:
+- Click your name in top-right
+- Select "My Bookings"
+
+WISHLIST:
+- Click heart icon (❤️) in top-right
+- Or click heart on any destination card
+
+ADMIN ACCESS:
+1. Sign up normally
+2. Press F12 (open console)
+3. Paste this code:
+```   let users = JSON.parse(localStorage.getItem('technovanzaUsers')) || [];
+   if(users.length > 0) { users[0].role = 'admin'; }
+   localStorage.setItem('technovanzaUsers', JSON.stringify(users));
+   alert('Admin access granted! Please login again.');

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technovanza Tourism - Discover Your Next Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Theme Toggle & Language Selector -->
+    <div class="top-controls">
+        <!-- Added dark/light theme toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="container nav-container">
+            <div class="logo" data-translate="brandName">Technovanza Tourism</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link" data-translate="navHome">Home</a></li>
+                <li><a href="#destinations" class="nav-link" data-translate="navDestinations">Destinations</a></li>
+                <li><a href="#packages" class="nav-link" data-translate="navPackages">Packages</a></li>
+                <li><a href="#experiences" class="nav-link" data-translate="navExperiences">Experiences</a></li>
+                <li><a href="#contact" class="nav-link" data-translate="navContact">Contact</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li class="mobile-only"><a href="#" id="mobileWishlistBtn" class="nav-link">❤️ <span data-translate="navWishlist">Wishlist</span> (<span id="mobileWishlistCount">0</span>)</a></li>
+                <li class="mobile-only"><a href="#" id="mobileBookingsBtn" class="nav-link" data-translate="navMyBookings">My Bookings</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-icon" id="wishlistBtn" title="Wishlist">
+                    ❤️ <span id="wishlistCount">0</span>
+                </button>
+                <button class="btn-primary" id="loginBtn" data-translate="btnLogin">Login</button>
+                <button class="btn-secondary" id="signupBtn" data-translate="btnSignup">Sign Up</button>
+                <div class="user-menu" id="userMenu">
+                    <span id="userName">User</span>
+                    <button class="btn-icon" id="userMenuToggle">▼</button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" id="myBookingsBtn" data-translate="btnMyBookings">My Bookings</a>
+                        <a href="#" id="adminBtn" data-translate="btnAdminPanel">Admin Panel</a>
+                        <a href="#" id="logoutBtn" data-translate="btnLogout">Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content" data-scroll>
+            <h1 class="hero-title" data-translate="heroTitle">Discover Your Next Adventure</h1>
+            <p class="hero-subtitle" data-translate="heroSubtitle">Experience the world's most beautiful destinations with expertly crafted travel experiences</p>
+            <button class="btn-large" data-translate="btnExploreDestinations">Explore Destinations</button>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Search & Filters Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="glass-panel search-panel">
+                <h2 data-translate="searchTitle">Find Your Perfect Trip</h2>
+                <div class="search-filters">
+                    <input type="text" id="searchInput" placeholder="Search destinations..." class="search-input" data-translate-placeholder="searchPlaceholder">
+                    <select id="budgetFilter" class="filter-select">
+                        <option value="">All Budgets</option>
+                        <option value="budget">Budget (< ₹30,000)</option>
+                        <option value="moderate">Moderate (₹30,000 - ₹75,000)</option>
+                        <option value="luxury">Luxury (> ₹75,000)</option>
+                    </select>
+                    <select id="durationFilter" class="filter-select">
+                        <option value="">All Durations</option>
+                        <option value="short">1-3 Days</option>
+                        <option value="medium">4-7 Days</option>
+                        <option value="long">7+ Days</option>
+                    </select>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="family">Family</option>
+                        <option value="honeymoon">Honeymoon</option>
+                        <option value="cultural">Cultural</option>
+                    </select>
+                    <select id="seasonFilter" class="filter-select">
+                        <option value="">All Seasons</option>
+                        <option value="summer">Summer</option>
+                        <option value="winter">Winter</option>
+                        <option value="monsoon">Monsoon</option>
+                        <option value="all-year">All Year</option>
+                    </select>
+                    <button class="btn-primary" id="clearFilters" data-translate="btnClearFilters">Clear Filters</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid" data-scroll>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="15000">0</div>
+                    <div class="stat-label" data-translate="statTravelers">Happy Travelers</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="150">0</div>
+                    <div class="stat-label" data-translate="statDestinations">Destinations</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="25">0</div>
+                    <div class="stat-label">States Covered</div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label" data-translate="statSatisfaction">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations-section">
+        <div class="container">
+            <h2 class="section-title" data-scroll data-translate="destinationsTitle">Featured Destinations</h2>
+            <p class="section-subtitle" data-scroll data-translate="destinationsSubtitle">Handpicked locations that will take your breath away</p>
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- Destinations will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages-section">
+        <div class="container">
+            <h2 class="section-title" data-scroll data-translate="packagesTitle">Travel Packages</h2>
+            <p class="section-subtitle" data-scroll data-translate="packagesSubtitle">All-inclusive packages designed for unforgettable experiences</p>
+            <div class="packages-grid" id="packagesGrid">
+                <!-- Packages will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section id="experiences" class="experiences-section">
+        <div class="container">
+            <h2 class="section-title" data-scroll data-translate="experiencesTitle">Travel Experiences</h2>
+            <div class="experiences-grid">
+                <div class="experience-card glass-card" data-scroll data-scroll-delay="0">
+                    <div class="experience-icon">🏔️</div>
+                    <h3 data-translate="expAdventureTitle">Adventure Trips</h3>
+                    <p data-translate="expAdventureDesc">Thrilling experiences for adrenaline seekers</p>
+                </div>
+                <div class="experience-card glass-card" data-scroll data-scroll-delay="100">
+                    <div class="experience-icon">👨‍👩‍👧‍👦</div>
+                    <h3 data-translate="expFamilyTitle">Family Vacations</h3>
+                    <p data-translate="expFamilyDesc">Create lasting memories with loved ones</p>
+                </div>
+                <div class="experience-card glass-card" data-scroll data-scroll-delay="200">
+                    <div class="experience-icon">💑</div>
+                    <h3 data-translate="expHoneymoonTitle">Romantic Getaways</h3>
+                    <p data-translate="expHoneymoonDesc">Perfect destinations for couples</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2 class="section-title" data-scroll>Frequently Asked Questions</h2>
+            <p class="section-subtitle" data-scroll>Find answers to common questions about our services</p>
+            <div class="faq-grid" id="faqGrid">
+                <!-- FAQ items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" data-scroll>What Our Travelers Say</h2>
+            <p class="section-subtitle" data-scroll>Real experiences from real adventurers</p>
+            <div class="testimonials-grid" id="testimonialsGrid">
+                <!-- Testimonials will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info" data-scroll>
+                    <h2 data-translate="contactTitle">Get In Touch</h2>
+                    <p data-translate="contactDesc">Have questions? We're here to help plan your perfect trip</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="icon">📧</span>
+                            <span>info@technovanzatourism.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">📱</span>
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">📍</span>
+                            <span>Mumbai, Maharashtra, India</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form glass-card" data-scroll id="contactForm">
+                    <input type="text" placeholder="Your Name" required id="contactName" data-translate-placeholder="contactNamePlaceholder">
+                    <input type="email" placeholder="Your Email" required id="contactEmail" data-translate-placeholder="contactEmailPlaceholder">
+                    <textarea placeholder="Your Message" required rows="5" id="contactMessage" data-translate-placeholder="contactMessagePlaceholder"></textarea>
+                    <button type="submit" class="btn-primary" data-translate="btnSendMessage">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="brandName">Technovanza Tourism</h3>
+                    <p data-translate="footerTagline">Your gateway to extraordinary adventures</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footerQuickLinks">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-translate="navHome">Home</a></li>
+                        <li><a href="#destinations" data-translate="navDestinations">Destinations</a></li>
+                        <li><a href="#packages" data-translate="navPackages">Packages</a></li>
+                        <li><a href="#contact" data-translate="navContact">Contact</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footerSupport">Support</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#" id="termsLink">Terms & Conditions</a></li>
+                        <li><a href="#" id="privacyLink">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span data-translate="brandName">Technovanza Tourism</span>. <span data-translate="footerRights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" id="closeLogin">&times;</span>
+            <h2 data-translate="loginTitle">Welcome Back</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required data-translate-placeholder="loginEmailPlaceholder">
+                <input type="password" id="loginPassword" placeholder="Password" required data-translate-placeholder="loginPasswordPlaceholder">
+                <button type="submit" class="btn-primary" data-translate="btnLogin">Login</button>
+                <p class="modal-footer">
+                    <span data-translate="loginNoAccount">Don't have an account?</span> 
+                    <a href="#" id="switchToSignup" data-translate="btnSignup">Sign Up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" id="closeSignup">&times;</span>
+            <h2 data-translate="signupTitle">Create Account</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required minlength="3" data-translate-placeholder="signupNamePlaceholder">
+                <input type="email" id="signupEmail" placeholder="Email" required data-translate-placeholder="signupEmailPlaceholder">
+                <input type="password" id="signupPassword" placeholder="Password" required minlength="6" data-translate-placeholder="signupPasswordPlaceholder">
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required minlength="6" data-translate-placeholder="signupConfirmPasswordPlaceholder">
+                <button type="submit" class="btn-primary" data-translate="btnSignup">Sign Up</button>
+                <p class="modal-footer">
+                    <span data-translate="signupHaveAccount">Already have an account?</span> 
+                    <a href="#" id="switchToLogin" data-translate="btnLogin">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content glass-card large-modal">
+            <span class="close" id="closeBooking">&times;</span>
+            <h2 data-translate="bookingTitle">Book Your Trip</h2>
+            <div id="bookingContent">
+                <div class="booking-details">
+                    <!-- Removed placeholder.svg reference -->
+                    <img id="bookingImage" src="/placeholder.svg" alt="Destination" style="display:none;">
+                    <div class="booking-info">
+                        <h3 id="bookingName"></h3>
+                        <p id="bookingLocation"></p>
+                        <p class="booking-price" id="bookingBasePrice"></p>
+                    </div>
+                </div>
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate" data-translate="bookingDateLabel">Travel Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTravelers" data-translate="bookingTravelersLabel">Number of Travelers</label>
+                            <input type="number" id="bookingTravelers" min="1" max="20" value="1" required>
+                        </div>
+                    </div>
+                    <div class="price-breakdown glass-panel">
+                        <h4 data-translate="priceBreakdownTitle">Price Breakdown</h4>
+                        <div class="price-item">
+                            <span data-translate="pricePerPerson">Price per person:</span>
+                            <span id="pricePerPerson">₹0</span>
+                        </div>
+                        <div class="price-item">
+                            <span data-translate="numberOfTravelers">Number of travelers:</span>
+                            <span id="numberOfTravelers">1</span>
+                        </div>
+                        <div class="price-item total">
+                            <span data-translate="totalPrice">Total Price:</span>
+                            <span id="totalPrice">₹0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block" data-translate="btnConfirmBooking">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Modal -->
+    <div id="myBookingsModal" class="modal">
+        <div class="modal-content glass-card large-modal">
+            <span class="close" id="closeMyBookings">&times;</span>
+            <h2 data-translate="myBookingsTitle">My Bookings</h2>
+            <div id="bookingsList" class="bookings-list">
+                <!-- Bookings will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content glass-card large-modal">
+            <span class="close" id="closeWishlist">&times;</span>
+            <h2 data-translate="wishlistTitle">My Wishlist</h2>
+            <div id="wishlistContent" class="wishlist-grid">
+                <!-- Wishlist items will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" id="closeConfirmation">&times;</span>
+            <h2 data-translate="confirmationTitle">Booking Confirmed! ✓</h2>
+            <div id="confirmationDetails"></div>
+            <button id="confirmationOk" class="btn-primary" data-translate="btnOk">OK</button>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content glass-card large-modal">
+            <span class="close" id="closePrivacy">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="policy-content">
+                <p><strong>Last Updated: January 2026</strong></p>
+                
+                <h3>1. Information We Collect</h3>
+                <p>We collect information you provide directly to us when you create an account, make a booking, or contact us. This includes your name, email address, phone number, and travel preferences.</p>
+                
+                <h3>2. How We Use Your Information</h3>
+                <p>We use the information we collect to process your bookings, communicate with you about your trips, send you travel updates, and improve our services.</p>
+                
+                <h3>3. Information Sharing</h3>
+                <p>We do not sell your personal information. We may share your information with trusted partners who help us operate our business, such as hotels and transport providers.</p>
+                
+                <h3>4. Data Security</h3>
+                <p>We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.</p>
+                
+                <h3>5. Your Rights</h3>
+                <p>You have the right to access, update, or delete your personal information at any time. Contact us at privacy@technovanzatourism.com for any privacy-related requests.</p>
+                
+                <h3>6. Cookies</h3>
+                <p>We use cookies to enhance your browsing experience. You can control cookies through your browser settings.</p>
+                
+                <h3>7. Contact Us</h3>
+                <p>For questions about this privacy policy, please contact us at info@technovanzatourism.com or call +91 98765 43210.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content glass-card large-modal">
+            <span class="close" id="closeTerms">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <div class="policy-content">
+                <p><strong>Last Updated: January 2026</strong></p>
+                
+                <h3>1. Booking Terms</h3>
+                <p>All bookings are subject to availability and confirmation. A booking is confirmed only after payment is received and a confirmation email is sent.</p>
+                
+                <h3>2. Payment Terms</h3>
+                <p>Full payment or a minimum 30% deposit is required at the time of booking. The remaining balance must be paid 15 days before departure.</p>
+                
+                <h3>3. Cancellation Policy</h3>
+                <ul>
+                    <li>More than 15 days before departure: Full refund</li>
+                    <li>7-15 days before departure: 75% refund</li>
+                    <li>3-7 days before departure: 50% refund</li>
+                    <li>Less than 3 days: No refund</li>
+                </ul>
+                
+                <h3>4. Changes to Bookings</h3>
+                <p>Changes to confirmed bookings may be subject to availability and additional charges. Contact us at least 10 days before departure for modifications.</p>
+                
+                <h3>5. Travel Documents</h3>
+                <p>It is the traveler's responsibility to ensure they have all necessary travel documents, visas, and permits. We are not responsible for denied entry due to improper documentation.</p>
+                
+                <h3>6. Liability</h3>
+                <p>Technovanza Tourism acts as an intermediary between you and service providers. We are not liable for any loss, injury, or damage during your trip except where caused by our negligence.</p>
+                
+                <h3>7. Travel Insurance</h3>
+                <p>We strongly recommend purchasing comprehensive travel insurance to cover unexpected events, medical emergencies, and trip cancellations.</p>
+                
+                <h3>8. Force Majeure</h3>
+                <p>We are not responsible for failure to perform our obligations due to circumstances beyond our control, including natural disasters, strikes, or government restrictions.</p>
+                
+                <h3>9. Disputes</h3>
+                <p>Any disputes will be governed by the laws of India and subject to the jurisdiction of Mumbai courts.</p>
+                
+                <h3>10. Contact</h3>
+                <p>For any questions regarding these terms, contact us at legal@technovanzatourism.com or +91 98765 43210.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content glass-card large-modal admin-panel">
+            <span class="close" id="closeAdmin">&times;</span>
+            <h2>Admin Dashboard</h2>
+            <div class="admin-stats">
+                <div class="admin-stat-card glass-card">
+                    <h3>Total Bookings</h3>
+                    <p class="admin-stat-number" id="adminTotalBookings">0</p>
+                </div>
+                <div class="admin-stat-card glass-card">
+                    <h3>Total Revenue</h3>
+                    <p class="admin-stat-number" id="adminTotalRevenue">₹0</p>
+                </div>
+                <div class="admin-stat-card glass-card">
+                    <h3>Total Users</h3>
+                    <p class="admin-stat-number" id="adminTotalUsers">0</p>
+                </div>
+            </div>
+            <div class="admin-content">
+                <h3>All Bookings</h3>
+                <div id="adminBookingsList" class="admin-bookings-list">
+                    <!-- Admin bookings will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
